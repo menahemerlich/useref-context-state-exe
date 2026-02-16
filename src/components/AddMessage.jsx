@@ -1,19 +1,14 @@
-import React, { useState } from 'react'
+import React, { useRef, useState } from 'react'
 
 function AddMessage({ messages, setMessages }) {
-    const [newMessage, setNewMessage] = useState("")
-    console.log(newMessage);
-    console.log(messages);
-
-
+    const newMessage = useRef()
     return (
         <div>
-            <input type="text" placeholder='New Message' value={newMessage} onChange={(e) => setNewMessage(e.target.value)} />
+            <input type="text" placeholder='New Message' ref={newMessage}/>
             <button onClick={() => {
-                console.log(messages);
-
-                setMessages(prev => [newMessage, ...prev])
-                setNewMessage("")
+                const message = newMessage.current.value
+                setMessages(prev => [message, ...prev])
+                newMessage.current.value = ""
             }
 
             }>Add Message</button>
