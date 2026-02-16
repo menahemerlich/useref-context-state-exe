@@ -1,5 +1,6 @@
 import Login from './Login'
 import { LoginContext } from './LoginProvider.jsx'
+import Messages from './messages.jsx'
 import StatusCard from './StatusCard.jsx'
 import TopBar from './TopBar.jsx'
 import { useContext } from 'react'
@@ -12,6 +13,7 @@ function AppContent() {
       <Login />
       <TopBar />
       <StatusCard/>
+      <Messages/>
     </div>
   )
 }

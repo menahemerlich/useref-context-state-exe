@@ -4,7 +4,7 @@ export const users = [
         "name": "Alice Vanhove",
         "password": "12BA5",
         "role": "leader",
-        "messages": []
+        "messages": ["grgerg", "fsdfa"]
     },
     {
         "id": 2,
