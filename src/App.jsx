@@ -1,15 +1,16 @@
-import { useContext } from 'react'
 import './App.css'
+import AppContent from './components/AppContent.jsx'
 import Login from './components/Login'
-import { LoginContext, LoginProvider } from './components/LoginProvider.jsx'
+import { LoginProvider, LoginContext } from './components/LoginProvider.jsx'
 import TopBar from './components/TopBar.jsx'
+import { useContext } from 'react'
+
+
 
 function App() {
   return (
     <LoginProvider>
-        <Login />
-        <TopBar />
-
+      <AppContent />
     </LoginProvider>
   )
 }

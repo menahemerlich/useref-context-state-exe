@@ -21,7 +21,13 @@ app.post('/api/login', (req, res) => {
 })
 
 app.get('/api/status', checktoken, (req, res) => {
-    res.json({ checkpoint: 12, isOpen: true })
+    const status = {
+        checkpoint: "A1",
+        isOpen: true,
+        trafficLevel: "Medium",
+        lastUpdated: new Date().toISOString()
+    }
+    res.json(status)
 })
 
 app.get('/api/messages', checktoken, (req, res) => {

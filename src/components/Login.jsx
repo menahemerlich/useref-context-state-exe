@@ -2,9 +2,9 @@ import React, { useContext } from 'react'
 import { LoginContext } from './LoginProvider'
 
 function Login() {
-    const { setToken, setOperator} = useContext(LoginContext)
+    const { setToken, setOperator } = useContext(LoginContext)
 
-    async function receivingTolen(e) {
+    async function receivingToken(e) {
         e.preventDefault()
         const user = {}
         for (const element of e.target) {
@@ -30,17 +30,17 @@ function Login() {
         try {
             const response = await fetch("http://localhost:3030/api/login", requestOptions);
             const result = await response.json();
-            await setToken(result.token)
-            await setOperator(result.operator)
+            setToken(result.token)
+            setOperator(result.operator)
             console.log(result);
-            
+
         } catch (error) {
             console.error(error);
         };
     }
     return (
         <div>
-            <form onSubmit={(e) => receivingTolen(e)} action="">
+            <form onSubmit={(e) => receivingToken(e)} action="">
                 <input type="text" name='username' placeholder='Your User Name...' />
                 <input type="password" name='password' placeholder='Your Password' />
                 <button type='submit'>Submit</button>
